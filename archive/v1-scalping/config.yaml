@@ -1,0 +1,23 @@
+exchange:
+  name: "bybit"
+  testnet: true
+  symbol: "BTC/USDT"
+  timeframe: "5m"
+
+risk:
+  max_drawdown: 0.15      # 15% Max DD limit
+  risk_per_trade: 0.005   # 0.5% per trade (Reduced from 1%)
+  max_leverage: 3.0       # 3x leverage cap
+  daily_loss_limit: 0.03  # 3% daily stop
+  
+strategy:
+  name: "CompressionBreakout"
+  ema_period: 200
+  atr_period: 14
+  adx_period: 14
+  adx_threshold: 30       # Stricter trend requirement (was 25)
+  compression_period: 50  # ATR MA window
+  compression_factor: 1.0 # ATR < ATR_MA * factor
+  donchian_window: 50     # Lookback for breakout (Increased from 20 to filter noise)
+  stop_atr_mult: 1.5      # Stop Loss distance
+  target_atr_mult: 3.0    # Take Profit distance
